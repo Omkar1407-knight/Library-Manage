@@ -27,6 +27,9 @@ RUN npm ci
 # Copy application code
 COPY . .
 
+# Build the React application used by the production server
+RUN npm ci --prefix client && npm run build --prefix client
+
 
 # Final stage for app image
 FROM base
@@ -35,5 +38,5 @@ FROM base
 COPY --from=build /app /app
 
 # Start the server by default, this can be overwritten at runtime
-EXPOSE 3000
+EXPOSE 4000
 CMD [ "npm", "run", "start" ]

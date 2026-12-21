@@ -22,6 +22,11 @@ app.use(express.static("build"));
 app.use(express.json());
 
 app.use(middleware.requestLogger);
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 app.use(middleware.tokenExtractor);
 const userExtractor = middleware.userExtractor;
 
