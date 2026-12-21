@@ -160,6 +160,29 @@ Specific Code0-assisted tasks:
 4. Removed previous-owner branding and demo identities and replaced them with neutral project branding and accounts.
 5. Added Git version control, protected secrets and generated folders, created the initial commit, and pushed the project to GitHub.
 
+## Fly.io Deployment (Later)
+
+The GitHub Actions deployment workflow is manual to prevent accidental deployments.
+
+Before deploying:
+
+1. Create or verify the Fly app configured by `fly.toml`.
+2. Set `MONGODB_URI` to the MongoDB Atlas connection string.
+3. Set `SECRET` to a strong random JWT secret.
+4. Set `PORT=4000` if it is not already configured.
+5. Run the deployment only after Fly CLI authentication and deployment prerequisites are ready.
+
+Useful Fly secret commands:
+
+```powershell
+flyctl secrets set MONGODB_URI="mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/library-system"
+flyctl secrets set SECRET="replace-with-a-long-random-secret"
+flyctl secrets set PORT="4000"
+flyctl deploy
+```
+
+Do not put real credentials in `fly.toml`, GitHub repository files, or this README.
+
 ## Security Notes
 
 - Never commit `.env` or database credentials.
