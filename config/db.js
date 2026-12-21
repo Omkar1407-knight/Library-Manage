@@ -14,7 +14,7 @@ const connectDB = async () => {
     });
     logger.info(`Connected to the database`, conn.connection.host);
   } catch (error) {
-    logger.error("error connecting to database:", e);
+    logger.error("error connecting to database:", error);
     process.exit(1);
   }
 };
