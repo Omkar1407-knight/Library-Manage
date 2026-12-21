@@ -1,0 +1,28 @@
+GET http://localhost:4000/api/reserve/<reservation-id>
+Authorization: Bearer <jwt-token>
+
+###
+
+GET http://localhost:4000/api/reserve/
+Authorization: Bearer <jwt-token>
+
+###
+
+POST http://localhost:4000/api/reserve/
+Content-Type: application/json
+Authorization: Bearer <jwt-token>
+
+{
+  "bookId": "<book-id>",
+  "reservationDate": "2026-12-21"
+}
+
+###
+
+PUT http://localhost:4000/api/reserve/approve/<reservation-id>
+Authorization: Bearer <jwt-token>
+
+###
+
+PUT http://localhost:4000/api/reserve/cancel/<reservation-id>
+Authorization: Bearer <jwt-token>

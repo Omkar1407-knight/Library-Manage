@@ -1,0 +1,17 @@
+
+GET http://localhost:4000/api/users/
+Authorization: Bearer <jwt-token>
+
+###
+
+POST http://localhost:4000/api/users/
+Content-Type: application/json
+Authorization: Bearer <jwt-token>
+
+{
+    "username": "student2",
+    "name": "Second Student",
+    "password": "student123",
+    "userType": "student"
+}
+

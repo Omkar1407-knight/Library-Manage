@@ -1,0 +1,32 @@
+POST http://localhost:4000/api/login/
+Content-Type: application/json
+
+{
+  "username": "student",
+  "password": "student123",
+  "userType": "student"
+}
+
+###
+POST http://localhost:4000/api/login/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123",
+  "userType": "admin"
+}
+###
+
+POST http://localhost:4000/api/login/
+Content-Type: application/json
+
+{
+  "username": "student",
+  "password": "student123",
+  "userType": "student"
+}
+###
+
+POST http://localhost:4000/api/login/me/<jwt-token>
+Content-Type: application/json

@@ -1,0 +1,18 @@
+POST http://localhost:4000/api/borrow/
+Content-Type: application/json
+Authorization: Bearer <jwt-token>
+
+{
+  "bookId": "<book-id>",
+  "borrowerId": "<borrower-id>"
+}
+
+###
+
+GET http://localhost:4000/api/reserve/pending
+Authorization: Bearer <jwt-token>
+
+###
+
+PUT http://localhost:4000/api/borrow/approve/<borrow-id>
+Authorization: Bearer <jwt-token>
